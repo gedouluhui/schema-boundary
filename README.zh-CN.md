@@ -27,7 +27,7 @@ python -m schema_boundary compare examples/search.old.json examples/search.new.j
 
 支持2020-12的布尔schema、类型、const/enum、数值边界和multipleOf、字符串长度、同构items数组、properties/required/additionalProperties、数量限制、allOf/anyOf/oneOf/not。不支持正则、引用、format、unevaluated*等时明确unknown，不静默忽略。解析小数采用Decimal，整数语义的0.0归一为0；true与1不混淆。
 
-预算：1MiB输入、32层/4000结构节点、12个键、3000符号节点、25000共享编译工作单位。solver超时不是全流程墙钟上限。实际范围和测试结果见[英文说明](README.md)、[验收记录](docs/VERIFICATION.md)。
+预算：1MiB输入、32层/4000结构节点、12个键、3000符号节点、25000共享编译工作单位。solver超时不是全流程墙钟上限。实际范围和测试结果见[英文说明](README.md)、[当前验证](docs/validation-v0.1.1.md)、[历史验收记录](docs/VERIFICATION.md)。
 
 ```sh
 python -m unittest discover -s tests -v
@@ -62,7 +62,7 @@ schema-boundary compare examples/search.old.json examples/search.new.json --doma
 证据包括独立 jsonschema 重放、微型域谓词穷举、成对枚举决策、真实 Z3 资源耗尽、错误解码 witness 对照，以及选定的官方语料库检查。求解器 UNSAT 只表示在打印域内有界兼容，绝不是通用 schema 包含证明。
 
 ### 支持状态
-版本 0.1.0 是面向 Python 3.10+ 的实验性有界检查器。源码快照表明尚未发布到 PyPI；请安装经审查的检出或源码分发包。维护为尽力而为，不提供 SLA。
+版本 0.1.1 是面向 Python 3.10+ 的实验性有界检查器。源码快照表明尚未发布到 PyPI；请安装经审查的检出或源码分发包。维护为尽力而为，不提供 SLA。
 
 ### 限制
 默认域使用深度 2、数组 0..2、字符串 0..8 个码点、整数 -16..16 和解析后的对象键。不支持小数实例、$ref、pattern、format、网络解析及许多其他关键字；这些情况产生 unknown，不会静默成功。

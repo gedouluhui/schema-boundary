@@ -1,5 +1,6 @@
-include README.zh-CN.md THIRD_PARTY_NOTICES.md
-include docs/DESIGN.md docs/VERIFICATION.md docs/requirements-verified.txt
+include README.md README.zh-CN.md LICENSE CONTRIBUTING.md CHANGELOG.md SECURITY.md CODE_OF_CONDUCT.md THIRD_PARTY_NOTICES.md
+include docs/DESIGN.md docs/VERIFICATION.md docs/validation-v0.1.1.md docs/requirements-verified.txt
+include scripts/check_docs.py
 recursive-include docs/demo *.html *.json *.png
 recursive-include examples *.json *.py
 recursive-include tools *.py

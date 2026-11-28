@@ -6,7 +6,7 @@ Given two JSON Schemas, find a concrete JSON value that the **source accepts and
 
 This is an experimental **bounded** checker, not a universal schema-subsumption proof or a full OpenAPI diff tool. A solver's UNSAT result is always labeled `bounded-compatible`, with the complete finite domain attached. It does not exit 0 by default.
 
-[中文快速说明](README.zh-CN.md) · [Offline example](docs/demo/report.html) · [Design](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md)
+[中文快速说明](README.zh-CN.md) · [Offline example](docs/demo/report.html) · [Design](docs/DESIGN.md) · [Current validation](docs/validation-v0.1.1.md) · [Historical verification](docs/VERIFICATION.md)
 
 ![Actual synthetic contract counterexample report](docs/demo/preview.png)
 
@@ -132,7 +132,7 @@ Expected: A serialized counterexample is independently rechecked and the command
 Evidence includes independent jsonschema replay, exhaustive tiny-domain predicate evaluation, pairwise enumerated decisions, real Z3 resource exhaustion, a bad decoded-witness control, and selected official-corpus checks. A solver UNSAT is bounded-compatible over the printed domain, never a universal schema-subsumption proof.
 
 ### Support status
-Version 0.1.0 is an experimental bounded checker for Python 3.10+. It is not published to PyPI according to this source snapshot; install a reviewed checkout or source distribution. Maintenance is best-effort with no SLA.
+Version 0.1.1 is an experimental bounded checker for Python 3.10+. It is not published to PyPI according to this source snapshot; install a reviewed checkout or source distribution. Maintenance is best-effort with no SLA.
 
 ### Limitations
 The default domain uses depth 2, arrays 0..2, strings 0..8 codepoints, integers -16..16, and resolved object keys. Fractional instances, $ref, patterns, formats, network resolution, and many other keywords are unsupported and produce unknown rather than silent success.

@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,9 +20,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--wheelhouse',type=Path); args=p.parse_args()
-    wheels=list((ROOT/'dist').glob('schema_boundary-*.whl'))
-    if len(wheels)!=1: raise AssertionError('expected one product wheel')
-    wheel=wheels[0]
+    match=re.search(r'^version\s*=\s*"([^"]+)"',(ROOT/'pyproject.toml').read_text(encoding='utf8'),re.MULTILINE)
+    if match is None: raise AssertionError('package version not found')
+    wheel=ROOT/'dist'/f'schema_boundary-{match.group(1)}-py3-none-any.whl'
+    if not wheel.is_file(): raise AssertionError('current wheel not found')
     with zipfile.ZipFile(wheel) as archive:
         for source in (ROOT/'src/schema_boundary').glob('*.py'):
             if archive.read('schema_boundary/'+source.name)!=source.read_bytes(): raise AssertionError('wheel differs from reviewed source: '+source.name)

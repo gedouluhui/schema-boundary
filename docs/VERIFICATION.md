@@ -2,6 +2,8 @@
 
 Observed on 2026-11-18, Windows / Python 3.12.3, Z3 4.16.0, jsonschema 4.26.0. This record covers a bounded checker candidate, not global schema conformance, real production adoption or world-leading performance. No hosted CI or release is claimed.
 
+This is the historical v0.1.0 record. Current v0.1.1 source and installed-wheel evidence is recorded in [validation-v0.1.1.md](validation-v0.1.1.md).
+
 ## Actual checks
 
 - Maintainer test suite: 33 tests passed, no skips. The predicate test independently enumerates a small JSON domain and compares the symbolic expression against jsonschema for each of 32 schemas; an additional 9-by-9 source/target comparison checks SAT/UNSAT/vacuity decisions against enumerated values. These are explicit finite domains, not exhaustive testing of arbitrary schemas.
