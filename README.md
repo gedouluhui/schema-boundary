@@ -118,6 +118,22 @@ Find a concrete JSON value accepted by a source schema and rejected by a target 
 python -m pip install .
 ```
 
+### Python API
+```python
+from schema_boundary import Domain, compare
+
+domain = Domain(max_depth=0, integer_min=-1, integer_max=1)
+report = compare(
+    {"type": "integer"},
+    {"type": "integer", "minimum": 0},
+    domain=domain,
+)
+print(report["status"], report["witness_json"])
+# counterexample -1
+```
+
+Invalid domain options raise `InputError`. For a `bounded-compatible` report, `replay_unsat(report["proof"])` independently rebuilds and replays its finite-domain evidence.
+
 ### Success
 ```sh
 schema-boundary compare examples/search.old.json examples/search.relaxed.json --domain examples/domain.json --accept-bounded

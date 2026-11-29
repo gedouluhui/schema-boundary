@@ -10,6 +10,28 @@ from test_symbolic import values
 class EngineTests(unittest.TestCase):
     def test_interface(self): self.assertIsNotNone(importlib.util.find_spec('schema_boundary.engine'))
 
+    def test_root_exports_public_python_api(self):
+        import schema_boundary as api
+        from schema_boundary.domain import Domain as DomainImpl
+        from schema_boundary.engine import compare as compareImpl
+        from schema_boundary.io import InputError as InputErrorImpl
+        from schema_boundary.proof import replay_unsat as replayImpl
+
+        for name,implementation in (
+            ('compare',compareImpl),('Domain',DomainImpl),
+            ('InputError',InputErrorImpl),('replay_unsat',replayImpl),
+        ):
+            self.assertIs(getattr(api,name),implementation,name)
+        self.assertEqual(set(api.__all__),{
+            '__version__','compare','Domain','InputError','replay_unsat'})
+
+        domain=Domain(max_depth=0,max_items=0,max_string=0,extra_keys=())
+        with self.assertRaises(api.InputError):
+            Domain(max_depth=-1)
+        report=api.compare(True,True,domain=domain)
+        self.assertEqual(report['status'],'bounded-compatible')
+        self.assertTrue(api.replay_unsat(report['proof'],timeout_ms=5000))
+
     def compare(self,old,new,**kwargs):
         from schema_boundary.engine import compare
         return compare(old,new,**kwargs)

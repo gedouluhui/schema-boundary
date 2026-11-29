@@ -16,9 +16,10 @@ class CLIReportTests(unittest.TestCase):
         self.old=self.root/'old.json'; self.new=self.root/'new.json'
         self.old.write_text('{"type":"object","additionalProperties":false}')
         self.new.write_text('{"type":"object","required":["x"]}')
-    def cli(self,*args):
+    def cli(self,*args,stdout=subprocess.PIPE):
         return subprocess.run([sys.executable,'-m','schema_boundary',*map(str,args)],cwd=self.root,
-            env={**os.environ,'PYTHONPATH':str(ROOT/'src')},capture_output=True,text=True,encoding='utf8',timeout=30)
+            env={**os.environ,'PYTHONPATH':str(ROOT/'src')},stdout=stdout,stderr=subprocess.PIPE,
+            text=True,encoding='utf8',timeout=30)
     def test_counterexample_and_files(self):
         out=self.root/'case'
         r=self.cli('compare',self.old,self.new,'--output',out)
@@ -29,6 +30,20 @@ class CLIReportTests(unittest.TestCase):
         self.assertEqual(json.loads((out/'witness.json').read_text()),{})
         self.assertEqual(json.loads((out/'report.json').read_text()),data)
         self.assertIn('Source accepts', (out/'report.html').read_text(encoding='utf8'))
+    def test_closed_stdout_is_controlled_error(self):
+        read_fd,write_fd=os.pipe()
+        os.close(read_fd)
+        try:
+            r=self.cli('compare',self.old,self.new,stdout=write_fd)
+        finally:
+            os.close(write_fd)
+        self.assertEqual(r.returncode,2,r.stderr)
+        self.assertIsNone(r.stdout)
+        self.assertNotIn('Traceback',r.stderr)
+        self.assertNotIn('Exception ignored',r.stderr)
+        self.assertEqual(json.loads(r.stderr),{
+            'schema_version':1,'status':'error','reason':'cannot write stdout'})
+
     def test_bounded_fail_closed_requires_explicit_optin(self):
         self.new.write_text('true')
         r=self.cli('compare',self.old,self.new)
