@@ -27,7 +27,7 @@ python -m schema_boundary compare examples/search.old.json examples/search.new.j
 
 支持2020-12的布尔schema、类型、const/enum、数值边界和multipleOf、字符串长度、同构items数组、properties/required/additionalProperties、数量限制、allOf/anyOf/oneOf/not。不支持正则、引用、format、unevaluated*等时明确unknown，不静默忽略。解析小数采用Decimal，整数语义的0.0归一为0；true与1不混淆。
 
-预算：1MiB输入、32层/4000结构节点、12个键、3000符号节点、25000共享编译工作单位。solver超时不是全流程墙钟上限。实际范围和测试结果见[英文说明](README.md)、[当前验证](docs/validation-v0.1.1.md)、[历史验收记录](docs/VERIFICATION.md)。
+预算：1MiB输入、32层/4000结构节点、12个键、3000符号节点、25000共享编译工作单位。`--timeout-ms`（默认5000，最大60000）在 source/target/domain 读取和初始 JSON 解析之后，为归一化、校验、编译、两次 solver 检查、witness 验证、证据序列化和独立 replay 设置一个单调总时限；每次 solver 只获得剩余墙钟预算。CLI 文件读取和初始解析不受该 deadline 覆盖，但受文件大小与结构上限约束；这些上限不是硬 OS 内存/时间沙箱。实际范围和测试结果见[英文说明](README.md)、[当前验证](docs/validation-v0.1.1.md)、[历史验收记录](docs/VERIFICATION.md)。
 
 ```sh
 python -m unittest discover -s tests -v
