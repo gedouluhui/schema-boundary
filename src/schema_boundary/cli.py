@@ -12,6 +12,10 @@ from .report import render_html
 class Parser(argparse.ArgumentParser):
     def error(self,message): raise InputError('arguments: '+message)
 
+    def _print_message(self,message,file=None):
+        if not _write(sys.stdout if file is None else file,message):
+            raise BrokenPipeError('cannot write stdout')
+
 
 def _discard_stream(stream):
     """Prevent a failed buffered stream from raising again during shutdown."""
@@ -80,6 +84,8 @@ def main(argv=None):
         status=report['status']
         if status=='bounded-compatible': return 0 if args.accept_bounded else 3
         return {'counterexample':1,'empty-source':4}.get(status,2)
+    except BrokenPipeError:
+        return _error('cannot write stdout',to_stderr=True)
     except (InputError,OSError,ValueError) as exc:
         message=(exc.strerror or type(exc).__name__) if isinstance(exc,OSError) else str(exc)
         return _error(message)

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Export the public Python API and keep help, version, and report output failures on the documented operational error path.
+
 ## 0.1.1 — 2026-11-28
 
 - Enforce one monotonic deadline across domain construction, normalization, validation, compilation, solving, witness verification, serialization and independent replay.
