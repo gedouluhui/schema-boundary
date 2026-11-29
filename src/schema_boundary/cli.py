@@ -1,6 +1,7 @@
 """Fail-closed CLI; output directories are strictly new-only."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 from . import __version__
@@ -10,6 +11,40 @@ from .report import render_html
 
 class Parser(argparse.ArgumentParser):
     def error(self,message): raise InputError('arguments: '+message)
+
+    def _print_message(self,message,file=None):
+        if not _write(sys.stdout if file is None else file,message):
+            raise BrokenPipeError('cannot write stdout')
+
+
+def _discard_stream(stream):
+    """Prevent a failed buffered stream from raising again during shutdown."""
+    try:
+        fd=stream.fileno()
+        with open(os.devnull,'w') as sink:
+            os.dup2(sink.fileno(),fd)
+        stream.flush()
+    except (AttributeError,OSError,ValueError):
+        pass
+
+
+def _write(stream,text):
+    try:
+        stream.write(text)
+        stream.flush()
+        return True
+    except (AttributeError,OSError,ValueError):
+        _discard_stream(stream)
+        return False
+
+
+def _error(message, *, to_stderr=False):
+    text=json.dumps({'schema_version':1,'status':'error','reason':message},ensure_ascii=True)+'\n'
+    if to_stderr:
+        _write(sys.stderr,text)
+    elif not _write(sys.stdout,text):
+        _write(sys.stderr,text)
+    return 2
 
 
 def parser():
@@ -44,13 +79,15 @@ def main(argv=None):
             if report['status']=='counterexample': files['witness.json']=report['witness_json']+'\n'
             for name,body in files.items():
                 with (args.output/name).open('x',encoding='utf8',newline='\n') as f: f.write(body)
-        sys.stdout.write(text)
+        if not _write(sys.stdout,text):
+            return _error('cannot write stdout',to_stderr=True)
         status=report['status']
         if status=='bounded-compatible': return 0 if args.accept_bounded else 3
         return {'counterexample':1,'empty-source':4}.get(status,2)
+    except BrokenPipeError:
+        return _error('cannot write stdout',to_stderr=True)
     except (InputError,OSError,ValueError) as exc:
         message=(exc.strerror or type(exc).__name__) if isinstance(exc,OSError) else str(exc)
-        sys.stdout.write(json.dumps({'schema_version':1,'status':'error','reason':message},ensure_ascii=True)+'\n')
-        return 2
+        return _error(message)
 
 if __name__=='__main__': raise SystemExit(main())

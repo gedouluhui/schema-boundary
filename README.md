@@ -118,6 +118,22 @@ Find a concrete JSON value accepted by a source schema and rejected by a target 
 python -m pip install .
 ```
 
+### Python API
+```python
+from schema_boundary import Domain, compare
+
+domain = Domain(max_depth=0, integer_min=-1, integer_max=1)
+report = compare(
+    {"type": "integer"},
+    {"type": "integer", "minimum": 0},
+    domain=domain,
+)
+print(report["status"], report["witness_json"])
+# counterexample -1
+```
+
+Invalid domain options raise `InputError`. For a `bounded-compatible` report, `replay_unsat(report["proof"])` independently rebuilds and replays its finite-domain evidence.
+
 ### Success
 ```sh
 schema-boundary compare examples/search.old.json examples/search.relaxed.json --domain examples/domain.json --accept-bounded
@@ -134,7 +150,7 @@ Expected: A serialized counterexample is independently rechecked and the command
 Evidence includes independent jsonschema replay, exhaustive tiny-domain predicate evaluation, pairwise enumerated decisions, real Z3 resource exhaustion, a bad decoded-witness control, and selected official-corpus checks. A solver UNSAT is bounded-compatible over the printed domain, never a universal schema-subsumption proof.
 
 ### Support status
-Version 0.1.1 is an experimental bounded checker for Python 3.10+. It is not published to PyPI according to this source snapshot; install a reviewed checkout or source distribution. Maintenance is best-effort with no SLA.
+Version 0.1.2 is an experimental bounded checker for Python 3.10+. It is not published to PyPI according to this source snapshot; install a reviewed checkout or source distribution. Maintenance is best-effort with no SLA.
 
 ### Limitations
 The default domain uses depth 2, arrays 0..2, strings 0..8 codepoints, integers -16..16, and resolved object keys. Fractional instances, $ref, patterns, formats, network resolution, and many other keywords are unsupported and produce unknown rather than silent success.

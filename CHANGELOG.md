@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-11-30
+
+- Export the public Python API and keep help, version, and report output failures on the documented operational error path.
+
 ## Unreleased
 
 ## 0.1.1 — 2026-11-28
