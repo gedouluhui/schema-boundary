@@ -14,6 +14,11 @@ authors = [{name = "gedouluhui"}]
 dependencies = ["z3-solver>=4.13,<5", "jsonschema>=4.23,<5"]
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Software Development :: Testing"]
 
+[project.urls]
+Homepage = "https://github.com/gedouluhui/schema-boundary/blob/main/docs/DESIGN.md"
+Documentation = "https://github.com/gedouluhui/schema-boundary/blob/main/README.md"
+Issues = "https://github.com/gedouluhui/schema-boundary/issues"
+
 [project.scripts]
 schema-boundary = "schema_boundary.cli:main"
 
