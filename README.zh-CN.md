@@ -62,7 +62,7 @@ schema-boundary compare examples/search.old.json examples/search.new.json --doma
 证据包括独立 jsonschema 重放、微型域谓词穷举、成对枚举决策、真实 Z3 资源耗尽、错误解码 witness 对照，以及选定的官方语料库检查。求解器 UNSAT 只表示在打印域内有界兼容，绝不是通用 schema 包含证明。
 
 ### 支持状态
-版本 0.1.1 是面向 Python 3.10+ 的实验性有界检查器。源码快照表明尚未发布到 PyPI；请安装经审查的检出或源码分发包。维护为尽力而为，不提供 SLA。
+版本 0.1.2 是面向 Python 3.10+ 的实验性有界检查器。源码快照表明尚未发布到 PyPI；请安装经审查的检出或源码分发包。维护为尽力而为，不提供 SLA。
 
 ### 限制
 默认域使用深度 2、数组 0..2、字符串 0..8 个码点、整数 -16..16 和解析后的对象键。不支持小数实例、$ref、pattern、format、网络解析及许多其他关键字；这些情况产生 unknown，不会静默成功。
