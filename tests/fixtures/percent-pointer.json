@@ -1,0 +1,4 @@
+{
+  "$defs": {"with space": {"const": "ok"}},
+  "$ref": "#/$defs/with%20space"
+}

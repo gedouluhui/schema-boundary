@@ -51,7 +51,7 @@ class CLIReportTests(unittest.TestCase):
         r=self.cli('--help')
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(r.stderr,'')
-        self.assertIn('usage: schema-boundary [-h] [--version] {compare} ...',r.stdout)
+        self.assertIn('usage: schema-boundary [-h] [--version] {compare,compare-openapi} ...',r.stdout)
         self.assertIn('find source-accepted, target-rejected JSON',r.stdout)
         r=self.cli('--version')
         self.assertEqual(r.returncode,0,r.stderr)

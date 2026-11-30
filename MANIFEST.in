@@ -4,6 +4,6 @@ include scripts/check_docs.py
 recursive-include docs/demo *.html *.json *.png
 recursive-include examples *.json *.py
 recursive-include tools *.py
-recursive-include tests *.py
+recursive-include tests *.py *.json
 exclude docs/PLAN.md
 prune artifacts

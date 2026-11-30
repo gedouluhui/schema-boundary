@@ -16,6 +16,10 @@ CASES=[
  ('minimum-exclusive','symbolic.py',"'minimum':lambda:n.number>=bound","'minimum':lambda:n.number>bound",'test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
  ('independent-gate-disabled','engine.py','if not source_ok or not in_domain:','if False:', 'test_engine.py','test_bad_decoded_witness_rejected_not_reported'),
  ('unsupported-ignored','schema.py','if unknown: raise Unsupported','if False: raise Unsupported','test_engine.py','test_unsupported_even_unreachable_is_unknown'),
+ ('ref-length-budget-disabled','schema.py','if len(reference) > MAX_REF_LENGTH:','if False:','test_references.py','test_overlong_reference_is_rejected_by_explicit_length_budget'),
+ ('unicode-array-index','schema.py',"if not token or token[0] not in '123456789' or any(c not in '0123456789' for c in token):","if not token or not token.isdigit() or (len(token) > 1 and token.startswith('0')):",'test_references.py','test_array_indices_use_ascii_digits_and_fail_closed'),
+ ('openapi-30-siblings-conjunctive','openapi.py','_source_ref_siblings=_ref_siblings(old),',"_source_ref_siblings='conjunctive',",'test_openapi.py','test_openapi_30_reference_siblings_are_ignored'),
+ ('openapi-loader-bypassed','openapi.py','_loader=load,','_loader=None,','test_openapi.py','test_python_absent_body_returns_error_report_like_compare'),
 ]
 
 
@@ -26,6 +30,7 @@ def main():
         copy=Path(tmp)
         shutil.copytree(ROOT/'src',copy/'src',ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT/'tests',copy/'tests',ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(ROOT/'examples',copy/'examples',ignore=shutil.ignore_patterns('__pycache__'))
         env={**os.environ,'PYTHONPATH':str(copy/'src'),'PYTHONUTF8':'1'}
         def run(suite):
             return subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p',suite,'-v'],

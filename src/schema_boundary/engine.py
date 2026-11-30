@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 from .domain import Domain
 from .io import InputError, Unsupported, normalize, fingerprint
 from .proof import ENCODER, replay_unsat, serialize_evidence
-from .schema import validate_schema
+from .schema import MAX_REF_LENGTH, MAX_REF_NODES, resolve_schema, validate_schema
 from .symbolic import Tree
 
 
@@ -31,7 +31,9 @@ def _roundtrip(tree,model,domain,keys,source,target=None):
     return witness,raw,failures
 
 
-def compare(source,target,*,domain=None,timeout_ms=5000,rlimit=2000000):
+def compare(source,target,*,domain=None,timeout_ms=5000,rlimit=2000000,
+            source_reference_root=None,target_reference_root=None,_deadline=None,
+            _loader=None,_source_ref_siblings='conjunctive',_target_ref_siblings='conjunctive'):
     """Find source-valid / target-invalid JSON inside the reported finite domain.
 
     No result proves compatibility for inputs outside the finite universe. A null
@@ -55,14 +57,27 @@ def compare(source,target,*,domain=None,timeout_ms=5000,rlimit=2000000):
     try:
         for value,label,maximum in ((timeout_ms,'timeout_ms',60000),(rlimit,'rlimit',50000000)):
             if type(value) is not int or not 1<=value<=maximum: raise InputError(f'{label} must be an integer in [1,{maximum}]')
-        deadline=time.monotonic()+timeout_ms/1000
-        report['limits']={'timeout_ms_total':timeout_ms,'timeout_ms_per_check':timeout_ms,'rlimit_per_check':rlimit,'max_symbolic_nodes':3000,'max_compile_work_units':25000}
+        if _deadline is None:
+            deadline=time.monotonic()+timeout_ms/1000
+        elif type(_deadline) not in (int,float) or not math.isfinite(_deadline):
+            raise InputError('deadline must be a finite monotonic timestamp')
+        else:
+            deadline=_deadline
+        report['limits']={'timeout_ms_total':timeout_ms,'timeout_ms_per_check':timeout_ms,'rlimit_per_check':rlimit,'max_symbolic_nodes':3000,'max_compile_work_units':25000,'max_ref_expansions':128,'max_ref_length':MAX_REF_LENGTH,'max_ref_nodes':MAX_REF_NODES,'max_ref_work_units':25000}
         remaining()
         d=Domain() if domain is None else (domain if isinstance(domain,Domain) else Domain.from_dict(domain))
         check_phase()
-        source,target=normalize(source),normalize(target)
+        if _loader is None:
+            source,target=normalize(source),normalize(target)
+        else:
+            source,target=_loader()
+            source,target=normalize(source),normalize(target)
         check_phase()
         report['hashes']={'source_canonical_sha256':fingerprint(source),'target_canonical_sha256':fingerprint(target)}
+        source=resolve_schema(source,root=source_reference_root,deadline=deadline,ref_siblings=_source_ref_siblings)
+        check_phase()
+        target=resolve_schema(target,root=target_reference_root,deadline=deadline,ref_siblings=_target_ref_siblings)
+        check_phase()
         declared=validate_schema(source)|validate_schema(target)
         check_phase()
         keys=d.resolve_keys(declared)

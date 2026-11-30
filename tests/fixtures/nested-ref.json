@@ -1,0 +1,14 @@
+{
+  "$defs": {
+    "a/b~c": {"type": "integer", "minimum": 2},
+    "wrapper": {
+      "type": "object",
+      "required": ["value"],
+      "properties": {
+        "value": {"$ref": "#/$defs/a~1b~0c"}
+      }
+    }
+  },
+  "$ref": "#/$defs/wrapper",
+  "description": "Nested local reference with an escaped JSON Pointer."
+}

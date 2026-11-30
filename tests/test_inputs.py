@@ -1,5 +1,6 @@
 import importlib.util
 from decimal import Decimal
+from pathlib import Path
 import unittest
 
 
@@ -40,6 +41,11 @@ class InputTests(unittest.TestCase):
             self.assertFalse(d.contains(value, ('x',)), repr(value))
         for value in ({'max_depth':True},{'max_items':-1},{'integer_min':2,'integer_max':1},{'alphabet':'aa'},{'extra_keys':['x','x']},{'wrong':1}):
             with self.subTest(value=value), self.assertRaises(InputError): Domain.from_dict(value)
+
+    def test_release_tag_trigger_is_present(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'tests.yml').read_text(encoding='utf8')
+        self.assertIn('tags:', workflow)
+        self.assertIn("'v*'", workflow)
 
     def test_domain_budgets(self):
         from schema_boundary.domain import Domain

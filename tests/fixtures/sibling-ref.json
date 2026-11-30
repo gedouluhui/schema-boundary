@@ -1,0 +1,5 @@
+{
+  "$defs": {"number": {"type": "integer"}},
+  "$ref": "#/$defs/number",
+  "minimum": 3
+}

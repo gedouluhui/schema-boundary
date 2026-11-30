@@ -1,0 +1,9 @@
+{
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {"next": {"$ref": "#/$defs/node"}}
+    }
+  },
+  "$ref": "#/$defs/node"
+}
