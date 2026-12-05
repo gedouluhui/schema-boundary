@@ -1,10 +1,12 @@
 """Exhaustive finite-domain checks against independent jsonschema semantics."""
-from decimal import Decimal
 import importlib.util
 import itertools
 import unittest
+from decimal import Decimal
+
 import z3
 from jsonschema import Draft202012Validator
+
 from schema_boundary.domain import Domain
 
 
@@ -20,7 +22,7 @@ def values(domain, keys, depth=None):
             for group in itertools.product(children,repeat=n): yield list(group)
         for count in range(len(keys)+1):
             for present in itertools.combinations(keys,count):
-                for assigned in itertools.product(children,repeat=count): yield dict(zip(present,assigned))
+                for assigned in itertools.product(children,repeat=count): yield dict(zip(present,assigned,strict=True))
 
 SCHEMAS = [True,False,{}, {'type':'integer'}, {'type':['null','object']},
     {'minimum':Decimal('0.5')}, {'maximum':0}, {'exclusiveMinimum':-1}, {'exclusiveMaximum':1},
@@ -56,7 +58,7 @@ class SymbolicTests(unittest.TestCase):
             self.assertEqual(solver.check(),z3.sat, 'domain member unrepresentable: '+repr(value))
             model = solver.model()
             self.assertEqual(tree.decode(model),value)
-            for schema,predicate,validator in zip(SCHEMAS,predicates,references):
+            for schema,predicate,validator in zip(SCHEMAS,predicates,references,strict=True):
                 with self.subTest(schema=schema,value=value):
                     actual = z3.is_true(model.eval(predicate,model_completion=True))
                     self.assertIs(actual,validator.is_valid(value))
@@ -74,8 +76,8 @@ class SymbolicTests(unittest.TestCase):
         self.assertTrue(z3.is_true(solver.model().eval(tree.compile({'minLength':1,'maxLength':1}))))
 
     def test_literal_expansion_debits_shared_work_budget(self):
-        from schema_boundary.symbolic import Tree
         from schema_boundary.io import Unsupported
+        from schema_boundary.symbolic import Tree
         tree=Tree(Domain(max_depth=0),())
         tree.visits=24999
         with self.assertRaises(Unsupported): tree.compile({'enum':[1,2]})

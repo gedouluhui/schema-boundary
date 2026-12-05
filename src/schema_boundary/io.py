@@ -1,8 +1,8 @@
 """Strict bounded JSON input; exact decimal schema numbers."""
-from decimal import Decimal
 import hashlib
 import json
 import math
+from decimal import Decimal
 from pathlib import Path
 
 MAX_BYTES = 1048576
@@ -34,7 +34,8 @@ def preflight(value):
         elif type(item) is int:
             if item.bit_length() > 1024: raise InputError('numeric magnitude exceeds 1024 bits')
         elif isinstance(item,Decimal):
-            if not item.is_finite() or abs(item.as_tuple().exponent)>300 or len(item.as_tuple().digits)>300:
+            exponent = item.as_tuple().exponent
+            if not item.is_finite() or not isinstance(exponent,int) or abs(exponent)>300 or len(item.as_tuple().digits)>300:
                 raise InputError('nonfinite or excessive decimal')
         elif type(item) is float:
             if not math.isfinite(item): raise InputError('nonfinite number')

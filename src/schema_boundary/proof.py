@@ -1,8 +1,8 @@
 """Self-describing bounded-compatibility evidence and independent replay."""
-from dataclasses import fields
 import hashlib
 import math
 import time
+from dataclasses import fields
 
 import z3
 

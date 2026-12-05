@@ -3,11 +3,13 @@
 Domain constraints are unconditional. Schema predicates never create auxiliary
 existential variables: negation and oneOf therefore retain their JSON meaning.
 """
+import time
 from decimal import Decimal
 from fractions import Fraction
 from types import SimpleNamespace
-import time
+
 import z3
+
 from .io import Unsupported
 
 NULL, BOOL, INT, STRING, ARRAY, OBJECT = range(6)
@@ -86,8 +88,10 @@ class Tree:
             if keyword not in schema: continue
             value=Fraction(str(schema[keyword]))
             bound=z3.RealVal(f'{value.numerator}/{value.denominator}',ctx=self.ctx)
-            relation={'minimum':lambda:n.number>=bound,'maximum':lambda:n.number<=bound,
-                      'exclusiveMinimum':lambda:n.number>bound,'exclusiveMaximum':lambda:n.number<bound}[keyword]()
+            if keyword=='minimum': relation=n.number>=bound
+            elif keyword=='maximum': relation=n.number<=bound
+            elif keyword=='exclusiveMinimum': relation=n.number>bound
+            else: relation=n.number<bound
             predicates.append(z3.Implies(n.kind==INT,relation))
         if 'multipleOf' in schema:
             value=Fraction(str(schema['multipleOf']))
@@ -122,7 +126,8 @@ class Tree:
 
     def decode(self,model,node=None):
         n=self.root if node is None else node
-        number=lambda expr:model.eval(expr,model_completion=True).as_long()
+        def number(expr):
+            return model.eval(expr,model_completion=True).as_long()
         kind=number(n.kind)
         if kind==NULL: return None
         if kind==BOOL: return z3.is_true(model.eval(n.boolean,model_completion=True))

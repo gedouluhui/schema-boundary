@@ -6,6 +6,10 @@
 
 ## Unreleased
 
+- Add bounded same-document Draft 2020-12 `$ref`/`$defs` resolution with conjunctive siblings, escaped JSON Pointers, RFC 6901 ASCII array-index classification, explicit reference length/token/work budgets, deadline checks during scanning, and shared structural/work/deadline limits.
+- Add `compare-openapi OLD NEW --method METHOD --path PATH` for request-body schemas, local component resolution, OpenAPI 3.0.x/3.1.x reference-sibling semantics, structured Python error reports for absent/ambiguous bodies, and unchanged CLI witness, replay, and exit semantics.
+- Ship nested, recursive, escaped-pointer, negative-reference, and two-version OpenAPI fixtures; refresh bilingual documentation and run tests on `v*` tags.
+
 ## 0.1.1 — 2026-11-28
 
 - Enforce one monotonic deadline across domain construction, normalization, validation, compilation, solving, witness verification, serialization and independent replay.

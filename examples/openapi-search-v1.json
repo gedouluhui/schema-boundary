@@ -1,0 +1,33 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Search v1", "version": "1"},
+  "paths": {
+    "/search": {
+      "post": {
+        "requestBody": {"$ref": "#/components/requestBodies/SearchBody"},
+        "responses": {"200": {"description": "ok"}}
+      }
+    }
+  },
+  "components": {
+    "requestBodies": {
+      "SearchBody": {
+        "required": true,
+        "content": {
+          "application/json": {"schema": {"$ref": "#/components/schemas/SearchRequest"}}
+        }
+      }
+    },
+    "schemas": {
+      "SearchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string"},
+          "region": {"type": "string"}
+        }
+      }
+    }
+  }
+}

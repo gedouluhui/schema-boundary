@@ -2,10 +2,11 @@
 import hashlib
 import importlib.util
 import json
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 from unittest.mock import patch
+
 import z3
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ def main():
             for wrong in (True,False):
                 output=Path(tmp)/f'bad-{wrong}.json'
                 sys.argv=['adapter',str(suite),'--output',str(output)]
-                with patch.object(module.Tree,'compile',lambda self,schema,node=None:z3.BoolVal(wrong,ctx=self.ctx)):
+                with patch.object(module.Tree,'compile',lambda self,schema,node=None,_wrong=wrong:z3.BoolVal(_wrong,ctx=self.ctx)):
                     try: module.main()
                     except AssertionError as exc:
                         if 'predicate disagrees with official expected value' not in str(exc): raise
