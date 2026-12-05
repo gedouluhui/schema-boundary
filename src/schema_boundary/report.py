@@ -8,8 +8,10 @@ CSS='''
 
 
 def render_html(report):
-    escape=lambda x:html.escape(str(x),quote=True)
-    dump=lambda x:escape(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False))
+    def escape(x):
+        return html.escape(str(x),quote=True)
+    def dump(x):
+        return escape(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False))
     status=report.get('status','unknown')
     status=status if status in ('counterexample','bounded-compatible','empty-source','unknown','error') else 'unknown'
     titles={'counterexample':'One input crosses<br>the boundary.','bounded-compatible':'No counterexample.<br>Within these limits.',

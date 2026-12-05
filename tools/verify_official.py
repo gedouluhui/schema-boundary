@@ -4,15 +4,17 @@ Fetch JSON-Schema-Test-Suite separately; it is not bundled with this package.
 Every unsupported/out-of-domain case is counted and named, never passed.
 """
 import argparse
-from collections import Counter
-from decimal import Decimal
 import hashlib
 import json
-from pathlib import Path
 import subprocess
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
 import z3
+
 from schema_boundary.domain import Domain
-from schema_boundary.io import InputError, Unsupported, loads
+from schema_boundary.io import InputError, Unsupported
 from schema_boundary.schema import validate_schema
 from schema_boundary.symbolic import Tree
 

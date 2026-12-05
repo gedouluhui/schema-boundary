@@ -3,9 +3,12 @@ import itertools
 import json
 import unittest
 from unittest.mock import patch
+
 from jsonschema import Draft202012Validator as V
-from schema_boundary.domain import Domain
 from test_symbolic import values
+
+from schema_boundary.domain import Domain
+
 
 class EngineTests(unittest.TestCase):
     def test_interface(self): self.assertIsNotNone(importlib.util.find_spec('schema_boundary.engine'))

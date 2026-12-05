@@ -1,11 +1,12 @@
 """Bounded local Draft 2020-12 references and supported-keyword checks."""
-from copy import deepcopy
 import time
+from copy import deepcopy
 from urllib.parse import unquote_to_bytes
 
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError
-from .io import InputError, Unsupported, preflight, integral_decimals
+
+from .io import InputError, Unsupported, integral_decimals, preflight
 
 ANNOTATIONS = {'title','description','$comment','default','examples','deprecated','readOnly','writeOnly'}
 SUPPORTED = ANNOTATIONS | {'$schema','type','const','enum','minimum','maximum','exclusiveMinimum','exclusiveMaximum','multipleOf',
@@ -179,7 +180,7 @@ class _Resolver:
                 validate_schema(self.walk(child, active))
 
         if '$ref' not in schema:
-            result = {}
+            result: dict[str, object] = {}
             for keyword, value in schema.items():
                 if keyword == '$defs':
                     continue
@@ -239,7 +240,7 @@ def strip_annotations(schema):
         return schema
     if type(schema) is not dict:
         raise InputError('schema must be an object or boolean')
-    result = {}
+    result: dict[str, object] = {}
     for keyword, value in schema.items():
         if keyword in ANNOTATIONS:
             continue
@@ -261,7 +262,7 @@ def strip_annotations(schema):
 def validate_schema(schema):
     preflight(schema)
     schema = integral_decimals(schema)
-    keys = set()
+    keys: set = set()
     def literal(value):
         if isinstance(value,dict):
             keys.update(value)

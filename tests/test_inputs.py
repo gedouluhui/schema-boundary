@@ -1,7 +1,7 @@
 import importlib.util
+import unittest
 from decimal import Decimal
 from pathlib import Path
-import unittest
 
 
 class InputTests(unittest.TestCase):
@@ -10,14 +10,14 @@ class InputTests(unittest.TestCase):
             self.assertIsNotNone(importlib.util.find_spec('schema_boundary.'+name), name+' not implemented')
 
     def test_exact_decimal_and_duplicate_keys(self):
-        from schema_boundary.io import loads, InputError, canonical
+        from schema_boundary.io import InputError, canonical, loads
         self.assertEqual(loads('{"minimum":0.1}')['minimum'], Decimal('0.1'))
         for text in ('{"x":1,"x":2}', '{"x":NaN}', '"\\ud800"', '[Infinity]', '[1e99999]'):
             with self.subTest(text=text), self.assertRaises(InputError): loads(text)
         self.assertEqual(canonical({'a':Decimal('1.50'),'b':True}), '{"a":1.50,"b":true}')
 
     def test_depth_and_schema_errors(self):
-        from schema_boundary.io import loads, InputError
+        from schema_boundary.io import InputError, loads
         from schema_boundary.schema import validate_schema
         with self.assertRaises(InputError): loads('['*34+'0'+']'*34)
         for schema in ({'type':'fake'}, {'minLength':-1}, {'required':[1]}, {'multipleOf':0}):

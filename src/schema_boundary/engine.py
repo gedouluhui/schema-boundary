@@ -3,10 +3,12 @@ import importlib.metadata
 import json
 import math
 import time
+
 import z3
 from jsonschema import Draft202012Validator
+
 from .domain import Domain
-from .io import InputError, Unsupported, normalize, fingerprint
+from .io import InputError, Unsupported, fingerprint, normalize
 from .proof import ENCODER, replay_unsat, serialize_evidence
 from .schema import MAX_REF_LENGTH, MAX_REF_NODES, resolve_schema, validate_schema
 from .symbolic import Tree
@@ -99,7 +101,8 @@ def compare(source,target,*,domain=None,timeout_ms=5000,rlimit=2000000,
             return report
         _roundtrip(tree,solver.model(),d,keys,source)
         check_phase()
-        report['verification']={'source_nonempty_in_domain':True}
+        verification: dict[str, object] = {'source_nonempty_in_domain': True}
+        report['verification'] = verification
         solver.add(z3.Not(new))
         solver.set(timeout=check_phase())
         result=solver.check()
@@ -118,7 +121,7 @@ def compare(source,target,*,domain=None,timeout_ms=5000,rlimit=2000000,
             check_phase()
             if not replayed:
                 raise Unsupported('independent UNSAT replay unavailable: replay did not prove unsat')
-            report['verification']['unsat_replay']={'status':'unsat','context':'fresh','encoder':ENCODER}
+            verification['unsat_replay'] = {'status': 'unsat', 'context': 'fresh', 'encoder': ENCODER}
             report['proof']=evidence
             report.update(status='bounded-compatible',reason='No source-minus-target counterexample in the stated domain; not a universal compatibility guarantee.')
             return report

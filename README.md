@@ -1,6 +1,10 @@
 # Schema Boundary
 
 [![CI](https://github.com/gedouluhui/schema-boundary/actions/workflows/tests.yml/badge.svg)](https://github.com/gedouluhui/schema-boundary/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/tag/gedouluhui/schema-boundary?label=release&sort=semver)](https://github.com/gedouluhui/schema-boundary/releases)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/gedouluhui/schema-boundary/blob/main/pyproject.toml)
+[![License](https://img.shields.io/github/license/gedouluhui/schema-boundary)](LICENSE)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gedouluhui/schema-boundary/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gedouluhui/schema-boundary)
 
 **Show the input that breaks your new contract.**
 

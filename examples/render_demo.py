@@ -1,6 +1,7 @@
 """Build this repository's public synthetic example from the actual solver."""
 import json
 from pathlib import Path
+
 from schema_boundary.engine import compare
 from schema_boundary.io import read_json
 from schema_boundary.report import render_html

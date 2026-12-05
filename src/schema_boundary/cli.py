@@ -2,13 +2,15 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
+
 from . import __version__
 from .engine import compare
 from .io import InputError, read_json
 from .openapi import compare_openapi
 from .report import render_html
+
 
 class Parser(argparse.ArgumentParser):
     def error(self,message): raise InputError('arguments: '+message)

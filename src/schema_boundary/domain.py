@@ -1,6 +1,8 @@
 """Explicit finite JSON universe; membership is independent of the SMT encoder."""
-from dataclasses import dataclass, asdict, fields
+from dataclasses import asdict, dataclass, fields
+
 from .io import InputError, Unsupported
+
 
 @dataclass(frozen=True)
 class Domain:

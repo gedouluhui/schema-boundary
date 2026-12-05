@@ -1,11 +1,11 @@
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +23,7 @@ class OpenAPITests(unittest.TestCase):
             [sys.executable, '-m', 'schema_boundary', *map(str, args)],
             cwd=self.root,
             env={**os.environ, 'PYTHONPATH': str(ROOT / 'src')},
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             text=True,
             encoding='utf8',
             timeout=30,

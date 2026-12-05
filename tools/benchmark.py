@@ -1,11 +1,12 @@
 """Small synthetic timing measurements, not a comparative performance claim."""
 import hashlib
 import json
-from pathlib import Path
 import platform
 import time
-from schema_boundary.engine import compare
+from pathlib import Path
+
 from schema_boundary.domain import Domain
+from schema_boundary.engine import compare
 from schema_boundary.io import read_json
 
 ROOT=Path(__file__).resolve().parents[1]

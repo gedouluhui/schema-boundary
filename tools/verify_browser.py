@@ -3,9 +3,11 @@
 Run with PYTHONPATH=src using a Python that has Playwright; it is not a runtime dependency.
 """
 import json
-from pathlib import Path
 import tempfile
+from pathlib import Path
+
 from playwright.sync_api import sync_playwright
+
 from schema_boundary.report import render_html
 
 ROOT=Path(__file__).resolve().parents[1]

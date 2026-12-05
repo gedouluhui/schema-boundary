@@ -1,7 +1,7 @@
 import json
-from pathlib import Path
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from jsonschema import Draft202012Validator
