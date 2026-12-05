@@ -13,7 +13,7 @@ CASES=[
  ('required-ignored','symbolic.py',"for key in schema.get('required',[]):",'for key in []:', 'test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
  ('additional-properties-open','symbolic.py',"else schema.get('additionalProperties',True)",'else True','test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
  ('oneof-as-anyof','symbolic.py','for child in children])==1)','for child in children])>=1)','test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
- ('minimum-exclusive','symbolic.py',"'minimum':lambda:n.number>=bound","'minimum':lambda:n.number>bound",'test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
+ ('minimum-exclusive','symbolic.py',"if keyword=='minimum': relation=n.number>=bound","if keyword=='minimum': relation=n.number>bound",'test_symbolic.py','test_exhaustive_predicates_against_independent_validator'),
  ('independent-gate-disabled','engine.py','if not source_ok or not in_domain:','if False:', 'test_engine.py','test_bad_decoded_witness_rejected_not_reported'),
  ('unsupported-ignored','schema.py','if unknown: raise Unsupported','if False: raise Unsupported','test_engine.py','test_unsupported_even_unreachable_is_unknown'),
  ('ref-length-budget-disabled','schema.py','if len(reference) > MAX_REF_LENGTH:','if False:','test_references.py','test_overlong_reference_is_rejected_by_explicit_length_budget'),
