@@ -1,5 +1,5 @@
 """Bounded JSON Schema compatibility counterexamples, not universal proofs."""
-__version__ = '0.1.2'
+__version__ = '0.1.3'
 
 from .domain import Domain
 from .engine import compare
