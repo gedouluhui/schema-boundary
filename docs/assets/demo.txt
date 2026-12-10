@@ -1,0 +1,24 @@
+$ schema-boundary compare examples/search.old.json examples/search.new.json --domain examples/domain.json
+{
+  "schema_version": 1,
+  "direction": "source-minus-target",
+  "status": "counterexample",
+  "reason": "Serialized JSON independently accepted by source and rejected by target.",
+  "domain": {
+    "max_depth": 1,
+    "max_items": 2,
+  [truncated; the exit code is the verdict]
+# exit 1: a concrete payload the new schema rejects
+
+$ schema-boundary compare examples/search.old.json examples/search.relaxed.json --domain examples/domain.json
+{
+  "schema_version": 1,
+  "direction": "source-minus-target",
+  "status": "bounded-compatible",
+  "reason": "No source-minus-target counterexample in the stated domain; not a universal compatibility guarantee.",
+  "domain": {
+    "max_depth": 1,
+    "max_items": 2,
+  [truncated; the exit code is the verdict]
+# exit 3: no counterexample in this domain, and no claim beyond it
+
