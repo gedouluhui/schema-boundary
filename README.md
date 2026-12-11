@@ -6,12 +6,11 @@
 [![License](https://img.shields.io/github/license/gedouluhui/schema-boundary)](LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gedouluhui/schema-boundary/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gedouluhui/schema-boundary)
 
+**Show the input that breaks your new contract.**
 
 ![Recorded terminal session](docs/assets/demo.svg)
 
 *Comparing two revisions of the same search schema: the newer one rejects a payload the older accepts, and a relaxed revision yields no counterexample in the stated domain. Exit 3 is not a compatibility promise, and the report says so. Paths shortened; every other character is the recorded output. Raw transcript: [docs/assets/demo.txt](docs/assets/demo.txt).*
-
-**Show the input that breaks your new contract.**
 
 Given two JSON Schemas, find a concrete JSON value that the **source accepts and the target rejects**. Useful for reviewing AI-tool parameters, structured-output contracts and API input changes. Every reported counterexample is serialized, parsed again, and checked by the independent `jsonschema` validator.
 
